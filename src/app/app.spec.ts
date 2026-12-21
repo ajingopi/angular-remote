@@ -8,8 +8,7 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideStore({ [LOCALE_FEATURE_KEY]: localeReducer })],
-    })
-      .compileComponents();
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -22,6 +21,8 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h2')?.textContent).toContain('Ausgewählte Projekte & Fallstudien');
+    expect(compiled.querySelector('h2')?.textContent).toContain(
+      'Ausgewählte Projekte & Fallstudien',
+    );
   });
 });
