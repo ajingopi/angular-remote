@@ -21,7 +21,7 @@ export const PROJECTS_TRANSLATIONS: Record<Language, ProjectsTranslation> = {
       "These projects highlight my journey through leading teams at Bridge Global and IQness, focusing on scalable React architectures, mentored development workflows, and a 'test-first' methodology to ensure enterprise-grade reliability.",
     projects: [
       {
-        title: 'Ajin Gopi Portfolio Site',
+        title: 'Portfolio',
         company: 'Personal Project',
         role: 'Architect & Developer',
         desc: 'Architected this portfolio as a React host with federated Vue 3 (Vuetify) and Angular 22 (NgRx, Angular Material, zoneless signals) remotes using Module Federation. Includes a host-driven EN/DE store bridge for dynamic language updates, separate build/deployment targets, and ESLint, Prettier, TypeScript, Husky hooks, and GitHub Actions automating quality gates.',
@@ -67,7 +67,7 @@ export const PROJECTS_TRANSLATIONS: Record<Language, ProjectsTranslation> = {
       "Diese Projekte heben meine Reise durch die Führung von Teams bei Bridge Global und IQness hervor, mit Fokus auf skalierbare React-Architekturen, betreute Entwicklungsworkflows und einer 'test-first'-Methodologie zur Sicherstellung von Enterprise-Grade-Reliabilität.",
     projects: [
       {
-        title: 'Ajin Gopi Portfolio-Site',
+        title: 'Portfolio',
         company: 'Persönliches Projekt',
         role: 'Architekt & Entwickler',
         desc: 'Konzipierte diese Portfolio-Site als React-Host mit föderierten Vue-3- (Vuetify) und Angular-22-Remotes (NgRx, Angular Material, zoneless Signals) auf Basis von Module Federation. Inklusive Host-gesteuerter EN/DE-Store-Bridge für dynamische Sprachwechsel, getrennter Build-/Deployment-Ziele sowie ESLint, Prettier, TypeScript, Husky-Hooks und GitHub Actions zur Automatisierung der Codequalität.',
