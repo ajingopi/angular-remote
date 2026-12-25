@@ -11,63 +11,53 @@ import { selectProjectsContent } from '../state/locale.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.ShadowDom,
   template: `
-    <main class="ng-projects-page">
-      <section id="projects-panel" role="tabpanel" class="ng-projects-panel">
-        <header class="ng-projects-header">
-          <div class="ng-projects-heading-wrap">
-            <span class="ng-projects-kicker"
-              ><span class="ng-projects-kicker-line"></span>Selected work</span
-            >
-            <h1 class="ng-projects-title">{{ content().projectsTitle }}</h1>
-            <p class="ng-projects-desc">{{ content().projectsDesc }}</p>
-          </div>
-        </header>
+    <section id="projects-panel" role="tabpanel" class="ng-projects-panel">
+      <header class="ng-projects-header">
+        <div class="ng-projects-heading-wrap">
+          <h2 class="ng-projects-title">{{ content().projectsTitle }}</h2>
+          <p class="ng-projects-desc">{{ content().projectsDesc }}</p>
+        </div>
+      </header>
 
-        <div class="ng-projects-list">
-          @for (project of content().projects; track project.title; let index = $index) {
-            <article class="ng-project-card" [class.ng-project-card-featured]="index === 0">
-              <div class="ng-project-card-bar"></div>
-              <div class="ng-project-grid">
-                <div class="ng-project-main">
-                  <div class="ng-project-meta-block">
-                    <span class="ng-project-index">0{{ index + 1 }}</span>
-                    <div>
-                      <h2 class="ng-project-title">{{ project.title }}</h2>
-                      <div class="ng-project-meta">
-                        <span class="ng-project-company">{{ project.company }}</span>
-                        <span class="ng-dot">•</span>
-                        <span class="ng-project-role">{{ project.role }}</span>
-                      </div>
+      <div class="ng-projects-list">
+        @for (project of content().projects; track project.title; let index = $index) {
+          <article class="ng-project-card" [class.ng-project-card-featured]="index === 0">
+            <div class="ng-project-card-bar"></div>
+            <div class="ng-project-grid">
+              <div class="ng-project-main">
+                <div class="ng-project-meta-block">
+                  <span class="ng-project-index">0{{ index + 1 }}</span>
+                  <div>
+                    <h2 class="ng-project-title">{{ project.title }}</h2>
+                    <div class="ng-project-meta">
+                      <span class="ng-project-company">{{ project.company }}</span>
+                      <span class="ng-dot">•</span>
+                      <span class="ng-project-role">{{ project.role }}</span>
                     </div>
                   </div>
-                  <p class="ng-project-desc">{{ project.desc }}</p>
                 </div>
+                <p class="ng-project-desc">{{ project.desc }}</p>
+              </div>
 
-                <div class="ng-stack-column">
-                  <div class="ng-stack-heading">
-                    <span>Technology stack</span>
-                    <span class="ng-stack-count">{{ formatStackCount(project.stack.length) }}</span>
-                  </div>
-                  <div class="ng-stack-list">
-                    @for (item of project.stack; track item) {
-                      <span class="ng-stack-item">
-                        <span class="ng-stack-icon" aria-hidden="true">→</span>
-                        <span class="ng-stack-label">{{ item }}</span>
-                      </span>
-                    }
-                  </div>
+              <div class="ng-stack-column">
+                <div class="ng-stack-heading">
+                  <span>Technology stack</span>
+                  <span class="ng-stack-count">{{ formatStackCount(project.stack.length) }}</span>
+                </div>
+                <div class="ng-stack-list">
+                  @for (item of project.stack; track item) {
+                    <span class="ng-stack-item">
+                      <span class="ng-stack-icon" aria-hidden="true">→</span>
+                      <span class="ng-stack-label">{{ item }}</span>
+                    </span>
+                  }
                 </div>
               </div>
-            </article>
-          }
-        </div>
-
-        <footer class="ng-projects-footer">
-          <span>04 projects</span>
-          <span>Architecture · Product · Frontend</span>
-        </footer>
-      </section>
-    </main>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
   `,
   styles: `
     :host {
@@ -116,11 +106,6 @@ import { selectProjectsContent } from '../state/locale.store';
     button:focus-visible {
       outline: 2px solid var(--ds-color-focus-ring);
       outline-offset: 3px;
-    }
-
-    .ng-projects-page {
-      min-height: 100vh;
-      padding: 72px 24px 46px;
     }
 
     .ng-projects-panel {
@@ -302,6 +287,7 @@ import { selectProjectsContent } from '../state/locale.store';
       font-weight: 700;
       letter-spacing: -0.045em;
       line-height: 1.2;
+      text-align: left;
     }
 
     .ng-project-meta {
@@ -416,9 +402,6 @@ import { selectProjectsContent } from '../state/locale.store';
     }
 
     @media (max-width: 760px) {
-      .ng-projects-page {
-        padding: 44px 18px 32px;
-      }
       .ng-projects-header {
         align-items: flex-start;
         flex-direction: column;
