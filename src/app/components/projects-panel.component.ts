@@ -11,43 +11,63 @@ import { selectProjectsContent } from '../state/locale.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.ShadowDom,
   template: `
-    <section id="projects-panel" role="tabpanel" class="ng-projects-panel">
-      <div class="ng-projects-header">
-        <h2 class="ng-projects-title">{{ content().projectsTitle }}</h2>
-        <p class="ng-projects-desc">{{ content().projectsDesc }}</p>
-      </div>
+    <main class="ng-projects-page">
+      <section id="projects-panel" role="tabpanel" class="ng-projects-panel">
+        <header class="ng-projects-header">
+          <div class="ng-projects-heading-wrap">
+            <span class="ng-projects-kicker"
+              ><span class="ng-projects-kicker-line"></span>Selected work</span
+            >
+            <h1 class="ng-projects-title">{{ content().projectsTitle }}</h1>
+            <p class="ng-projects-desc">{{ content().projectsDesc }}</p>
+          </div>
+        </header>
 
-      <div class="ng-projects-list">
-        @for (project of content().projects; track project.title) {
-          <mat-card class="ng-project-card">
-            <div class="ng-project-grid">
-              <div class="ng-project-main">
-                <div class="ng-project-meta-block">
-                  <h3 class="ng-project-title">{{ project.title }}</h3>
-                  <div class="ng-project-meta">
-                    <span class="ng-project-company">{{ project.company }}</span>
-                    <span class="ng-dot">•</span>
-                    <span class="ng-project-role">{{ project.role }}</span>
+        <div class="ng-projects-list">
+          @for (project of content().projects; track project.title; let index = $index) {
+            <article class="ng-project-card" [class.ng-project-card-featured]="index === 0">
+              <div class="ng-project-card-bar"></div>
+              <div class="ng-project-grid">
+                <div class="ng-project-main">
+                  <div class="ng-project-meta-block">
+                    <span class="ng-project-index">0{{ index + 1 }}</span>
+                    <div>
+                      <h2 class="ng-project-title">{{ project.title }}</h2>
+                      <div class="ng-project-meta">
+                        <span class="ng-project-company">{{ project.company }}</span>
+                        <span class="ng-dot">•</span>
+                        <span class="ng-project-role">{{ project.role }}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="ng-project-desc">{{ project.desc }}</p>
+                </div>
+
+                <div class="ng-stack-column">
+                  <div class="ng-stack-heading">
+                    <span>Technology stack</span>
+                    <span class="ng-stack-count">{{ formatStackCount(project.stack.length) }}</span>
+                  </div>
+                  <div class="ng-stack-list">
+                    @for (item of project.stack; track item) {
+                      <span class="ng-stack-item">
+                        <span class="ng-stack-icon" aria-hidden="true">→</span>
+                        <span class="ng-stack-label">{{ item }}</span>
+                      </span>
+                    }
                   </div>
                 </div>
-                <p class="ng-project-desc">{{ project.desc }}</p>
               </div>
+            </article>
+          }
+        </div>
 
-              <div class="ng-stack-list">
-                @for (item of project.stack; track item) {
-                  <div class="ng-stack-item">
-                    <mat-icon class="ng-stack-icon" fontSet="material-icons" aria-hidden="true"
-                      >arrow_right</mat-icon
-                    >
-                    <span class="ng-stack-label">{{ item }}</span>
-                  </div>
-                }
-              </div>
-            </div>
-          </mat-card>
-        }
-      </div>
-    </section>
+        <footer class="ng-projects-footer">
+          <span>04 projects</span>
+          <span>Architecture · Product · Frontend</span>
+        </footer>
+      </section>
+    </main>
   `,
   styles: `
     :host {
@@ -71,191 +91,381 @@ import { selectProjectsContent } from '../state/locale.store';
       box-sizing: border-box;
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--ds-color-surface-subtle);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ds-color-text);
+      background: var(--ds-color-surface-subtle);
+      font-family: var(--ds-font-sans);
+      font-size: var(--ds-font-size-body);
+      line-height: var(--ds-line-height-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--ds-color-focus-ring);
+      outline-offset: 3px;
+    }
+
+    .ng-projects-page {
+      min-height: 100vh;
+      padding: 72px 24px 46px;
+    }
+
     .ng-projects-panel {
-      margin-bottom: 16px;
+      width: min(1120px, 100%);
+      margin: 0 auto;
     }
 
     .ng-projects-header {
-      text-align: center;
-      margin-bottom: 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 42px;
+    }
+
+    .ng-projects-heading-wrap {
+      max-width: 790px;
+    }
+
+    .ng-projects-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--ds-color-primary);
+      font-family: var(--ds-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .ng-projects-kicker-line {
+      width: 28px;
+      height: 1px;
+      background: var(--ds-color-primary);
     }
 
     .ng-projects-title {
-      font-size: 30px;
-      line-height: 36px;
+      margin: 0;
+      color: var(--ds-color-text);
+      font-size: clamp(32px, 4vw, 49px);
       font-weight: 700;
-      margin: 0 0 16px;
-      color: var(--ds-color-text, light-dark(#0f172a, #f8fafc));
+      letter-spacing: -0.055em;
+      line-height: 1.08;
     }
 
     .ng-projects-desc {
-      color: var(--ds-color-text-muted, light-dark(#475569, #cbd5e1));
-      padding: 0 32px;
-      margin: 0 auto;
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--ds-color-text-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .ng-projects-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      padding-bottom: 4px;
+    }
+
+    .ng-projects-action-label {
+      color: var(--ds-color-text-subtle);
+      font-family: var(--ds-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ng-language-toggle {
+      display: inline-flex;
+      overflow: hidden;
+      border: 1px solid var(--ds-color-border);
+      border-radius: 7px;
+      background: var(--ds-color-surface);
+      padding: 3px;
+      box-shadow: var(--ds-shadow-card);
+    }
+
+    .ng-language-toggle button {
+      min-width: 38px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--ds-color-text-muted);
+      background: transparent;
+      font-family: var(--ds-font-mono);
+      font-size: 10px;
+      cursor: pointer;
+      transition:
+        background-color var(--ds-transition-interactive),
+        color var(--ds-transition-interactive);
+    }
+
+    .ng-language-toggle button:hover {
+      color: var(--ds-color-primary-hover);
+    }
+    .ng-language-toggle button.is-active {
+      color: var(--ds-color-surface);
+      background: var(--ds-color-primary);
     }
 
     .ng-projects-list {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 17px;
     }
 
-    mat-card.ng-project-card {
-      padding: 20px;
-      border-radius: var(--ds-radius-card, 0.5rem);
-      border: 1px solid var(--ds-color-border, light-dark(#cbd5e1, #334155));
-      background-color: var(--ds-color-surface-raised, light-dark(#fff, #1e293b));
-      box-shadow: var(--ds-shadow-card, 0 1px 2px 0 rgb(15 23 42 / 0.05));
-      transition: box-shadow var(--ds-transition-interactive, 200ms ease);
+    .ng-project-card {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 28px 28px;
+      border: 1px solid var(--ds-color-border);
+      border-radius: var(--ds-radius-card);
+      background: var(--ds-color-surface-raised);
+      box-shadow: var(--ds-shadow-card);
+      transition:
+        border-color var(--ds-transition-interactive),
+        box-shadow var(--ds-transition-interactive),
+        transform var(--ds-transition-interactive);
     }
 
-    mat-card.ng-project-card:hover {
-      box-shadow: var(
-        --ds-shadow-hover,
-        0 4px 6px -1px rgb(0 0 0 / 0.1),
-        0 2px 4px -2px rgb(0 0 0 / 0.1)
+    .ng-project-card:hover {
+      border-color: var(--ds-color-primary);
+      box-shadow: var(--ds-shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .ng-project-card-featured {
+      border-color: var(--ds-color-primary);
+    }
+
+    .ng-project-card-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--ds-color-primary),
+        var(--ds-color-primary-hover) 42%,
+        transparent 90%
       );
-    }
-
-    mat-card.ng-project-card:focus-within {
-      outline: 2px solid var(--ds-color-focus-ring, light-dark(#3b82f6, #60a5fa));
-      outline-offset: 2px;
+      opacity: 0.85;
     }
 
     .ng-project-grid {
       display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+      gap: 52px;
     }
 
-    @media (min-width: 768px) {
-      .ng-projects-title {
-        font-size: 36px;
-        line-height: 40px;
-      }
-
-      .ng-project-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .ng-project-main {
-        grid-column: span 2 / span 2;
-      }
+    .ng-project-main {
+      min-width: 0;
     }
 
     .ng-project-meta-block {
-      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 19px;
+    }
+
+    .ng-project-index {
+      flex: 0 0 auto;
+      padding-top: 4px;
+      color: var(--ds-color-primary);
+      font-family: var(--ds-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
     }
 
     .ng-project-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0 0 4px;
-      text-align: left;
-      color: var(--ds-color-text, light-dark(#0f172a, #f8fafc));
-      line-height: 28px;
+      margin: 0 0 7px;
+      color: var(--ds-color-text);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.2;
     }
 
     .ng-project-meta {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+      color: var(--ds-color-text-muted);
       font-size: 12px;
-      line-height: 16px;
+      line-height: 1.4;
     }
 
     .ng-project-company {
-      font-weight: 600;
-      color: var(--ds-color-text-muted, light-dark(#475569, #cbd5e1));
+      color: var(--ds-color-primary);
+      font-weight: 700;
     }
-
     .ng-dot {
-      color: var(--ds-color-text-subtle, light-dark(#64748b, #94a3b8));
+      color: var(--ds-color-text-subtle);
     }
-
     .ng-project-role {
-      color: var(--ds-color-text-muted, light-dark(#475569, #cbd5e1));
+      color: var(--ds-color-text-muted);
     }
 
     .ng-project-desc {
-      font-size: 14px;
-      line-height: 1.625;
+      max-width: 720px;
       margin: 0;
-      text-align: left;
-      color: var(--ds-color-text-muted, light-dark(#475569, #cbd5e1));
+      color: var(--ds-color-text-muted);
+      font-size: 14px;
+      line-height: 1.78;
+    }
+
+    .ng-stack-column {
+      align-self: stretch;
+      padding: 2px 0 0 27px;
+      border-left: 1px solid var(--ds-color-border-subtle);
+    }
+
+    .ng-stack-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      color: var(--ds-color-text-subtle);
+      font-family: var(--ds-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ng-stack-count {
+      color: var(--ds-color-primary);
     }
 
     .ng-stack-list {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 7px;
     }
 
     .ng-stack-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 4px 8px;
-      border: 1px solid var(--ds-color-chip-border, light-dark(#cbd5e1, #475569));
-      border-radius: 0.25rem;
-      background-color: var(--ds-color-chip-bg, light-dark(#e2e8f0, #334155));
-      color: var(--ds-color-chip-text, light-dark(#334155, #cbd5e1));
+      gap: 7px;
+      min-height: 30px;
+      padding: 5px 9px 5px 7px;
+      border: 1px solid var(--ds-color-chip-border);
+      border-radius: 6px;
+      background: var(--ds-color-chip-bg);
+      color: var(--ds-color-chip-text);
       transition:
-        background-color var(--ds-transition-interactive, 200ms ease),
-        color var(--ds-transition-interactive, 200ms ease);
+        background-color var(--ds-transition-interactive),
+        border-color var(--ds-transition-interactive),
+        color var(--ds-transition-interactive),
+        transform var(--ds-transition-interactive);
     }
 
     .ng-stack-item:hover {
-      background-color: var(--ds-color-primary-subtle, light-dark(#eff6ff, #172554));
-      color: var(--ds-color-primary-hover, light-dark(#1d4ed8, #93c5fd));
+      border-color: var(--ds-color-primary);
+      color: var(--ds-color-primary-hover);
+      background: var(--ds-color-primary-subtle);
+      transform: translateY(-1px);
     }
 
     .ng-stack-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex: 0 0 16px;
-      width: 16px;
-      height: 16px;
-      color: var(--ds-color-primary, light-dark(#2563eb, #60a5fa));
-      font-family: 'Material Icons';
-      font-size: 16px;
-      font-style: normal;
-      font-weight: normal;
+      color: var(--ds-color-primary);
+      font-size: 13px;
       line-height: 1;
-      letter-spacing: normal;
-      text-transform: none;
-      white-space: nowrap;
-      word-wrap: normal;
-      direction: ltr;
-      font-feature-settings: 'liga';
-      -webkit-font-feature-settings: 'liga';
-      -webkit-font-smoothing: antialiased;
     }
 
     .ng-stack-label {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
     }
 
-    .ng-projects-panel a,
-    .ng-projects-panel button {
-      color: var(--ds-color-primary, light-dark(#2563eb, #60a5fa));
-      transition: color var(--ds-transition-interactive, 200ms ease);
+    .ng-projects-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 27px;
+      padding-top: 16px;
+      border-top: 1px solid var(--ds-color-border);
+      color: var(--ds-color-text-subtle);
+      font-family: var(--ds-font-mono);
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
-    .ng-projects-panel a:hover,
-    .ng-projects-panel button:hover {
-      color: var(--ds-color-primary-hover, light-dark(#1d4ed8, #93c5fd));
+    @media (max-width: 760px) {
+      .ng-projects-page {
+        padding: 44px 18px 32px;
+      }
+      .ng-projects-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+      .ng-projects-actions {
+        align-self: flex-end;
+      }
+      .ng-projects-desc {
+        font-size: 14px;
+      }
+      .ng-project-card {
+        padding: 23px 19px 21px;
+      }
+      .ng-project-grid {
+        display: block;
+      }
+      .ng-stack-column {
+        margin-top: 25px;
+        padding: 21px 0 0;
+        border-top: 1px solid var(--ds-color-border-subtle);
+        border-left: 0;
+      }
+      .ng-project-title {
+        font-size: 20px;
+      }
+      .ng-project-desc {
+        font-size: 13px;
+      }
     }
 
-    .ng-projects-panel a:focus-visible,
-    .ng-projects-panel button:focus-visible {
-      outline: 2px solid var(--ds-color-focus-ring, light-dark(#3b82f6, #60a5fa));
-      outline-offset: 2px;
+    @media (max-width: 420px) {
+      .ng-projects-title {
+        font-size: 31px;
+      }
+      .ng-projects-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .ng-project-meta-block {
+        gap: 12px;
+      }
+      .ng-project-index {
+        font-size: 10px;
+      }
     }
 
     @media (max-width: 1024px) {
@@ -268,4 +478,8 @@ import { selectProjectsContent } from '../state/locale.store';
 export class ProjectsPanelComponent {
   private readonly store = inject(Store);
   protected readonly content = this.store.selectSignal(selectProjectsContent);
+
+  formatStackCount(count: number): string {
+    return count < 10 ? `0${count}` : `${count}`;
+  }
 }
