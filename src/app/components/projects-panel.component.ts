@@ -115,8 +115,8 @@ import { selectProjectsContent } from '../state/locale.store';
 
     .ng-projects-header {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
       gap: 48px;
       margin-bottom: 42px;
     }
@@ -146,7 +146,7 @@ import { selectProjectsContent } from '../state/locale.store';
     .ng-projects-title {
       margin: 0;
       color: var(--ds-color-text);
-      font-size: clamp(32px, 4vw, 49px);
+      font-size: clamp(32px, 4vw, 36px);
       font-weight: 700;
       letter-spacing: -0.055em;
       line-height: 1.08;
@@ -317,6 +317,7 @@ import { selectProjectsContent } from '../state/locale.store';
       color: var(--ds-color-text-muted);
       font-size: 14px;
       line-height: 1.78;
+      text-align: left;
     }
 
     .ng-stack-column {
@@ -436,7 +437,7 @@ import { selectProjectsContent } from '../state/locale.store';
 
     @media (max-width: 420px) {
       .ng-projects-title {
-        font-size: 31px;
+        font-size: 32px;
       }
       .ng-projects-footer {
         align-items: flex-start;
